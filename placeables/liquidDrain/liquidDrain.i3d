@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="liquidDrain" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="4" filename="textures/liquidDrain_iron_diffuse.dds"/>
+    <File fileId="5" filename="textures/liquidDrain_iron_normal.dds"/>
+    <File fileId="7" filename="textures/liquidDrain_pad_diffuse.dds"/>
+    <File fileId="8" filename="textures/liquidDrain_pad_normal.dds"/>
+    <File fileId="9" filename="textures/liquidDrain_sewage_diffuse.dds"/>
+    <File fileId="10" filename="textures/liquidDrain_sewage_normal.dds"/>
+    <File fileId="12" filename="textures/liquidDrain_station_diffuse.dds"/>
+    <File fileId="13" filename="textures/liquidDrain_station_normal.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="default" materialId="1" diffuseColor="0.501961 0.501961 0.501961 1">
+    </Material>
+    <Material name="liquidDrain_iron_mat" materialId="3" specularColor="0.14902 1 0">
+      <Texture fileId="4"/>
+      <Normalmap fileId="5"/>
+    </Material>
+    <Material name="liquidDrain_needle_mat" materialId="2" diffuseColor="0.0313726 0.0313726 0.0313726 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="liquidDrain_pad_mat" materialId="4" specularColor="0.14902 1 0">
+      <Texture fileId="7"/>
+      <Normalmap fileId="8"/>
+    </Material>
+    <Material name="liquidDrain_sewage_mat" materialId="5" specularColor="0.701961 1 0">
+      <Texture fileId="9"/>
+      <Normalmap fileId="10"/>
+    </Material>
+    <Material name="liquidDrain_station_mat" materialId="6" specularColor="0.14902 1 0">
+      <Texture fileId="12"/>
+      <Normalmap fileId="13"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="liquidDrain.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="liquidDrain" nodeId="17">
+      <TransformGroup name="clearAreas" nodeId="18">
+        <TransformGroup name="clearAreaStart01" translation="-3.2 0 -3.7" nodeId="19">
+          <TransformGroup name="clearAreaHeight01" translation="0 0 7.4" nodeId="20"/>
+          <TransformGroup name="clearAreaWidth01" translation="6.4 0 0" nodeId="21"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="collisions" nodeId="22">
+        <Shape name="collisionPad" shapeId="1" static="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="23" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+        <Shape name="collisionStation" shapeId="2" static="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="24" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+        <Shape name="tipCollisionStation" shapeId="3" static="true" collisionFilterGroup="0x8" collisionFilterMask="0x1" nodeId="25" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="levelAreas" nodeId="26">
+        <TransformGroup name="levelAreaStart01" translation="-3.6 0 -4.1" nodeId="27">
+          <TransformGroup name="levelAreaHeight01" translation="0 0 8.2" nodeId="28"/>
+          <TransformGroup name="levelAreaWidth01" translation="7.2 0 0" nodeId="29"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="pumpSoundNode" translation="0.4 0.7 -2.5" nodeId="30"/>
+      <TransformGroup name="testAreas" nodeId="31">
+        <TransformGroup name="testAreaStart01" translation="-3 0 -3.5" nodeId="32">
+          <TransformGroup name="testAreaEnd01" translation="6 2.2 7" nodeId="33"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="tipOcclusionUpdateAreas" nodeId="34">
+        <TransformGroup name="tipOcclusionUpdateAreaStart01" translation="-3.6 0 -4.1" nodeId="35">
+          <TransformGroup name="tipOcclusionUpdateAreaEnd01" translation="7.2 0 8.2" nodeId="36"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="unloading" nodeId="37">
+        <TransformGroup name="aiUnloadNode" translation="-2.6 0.1 1.5" rotation="-0 90 0" nodeId="38"/>
+        <Shape name="exactFillRootNode" shapeId="4" kinematic="true" compound="true" collisionFilterGroup="0x40000000" collisionFilterMask="0x20000000" nodeId="39" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+        <TransformGroup name="mapPosition" nodeId="40"/>
+        <TransformGroup name="markerUnload" translation="0 0.15 0.9" nodeId="41"/>
+      </TransformGroup>
+      <TransformGroup name="visuals" nodeId="42">
+        <TransformGroup name="gaugeNeedle" translation="-0.7 1.16 -2.656" nodeId="43">
+          <Shape name="gaugeNeedleVisual" translation="0.532733 1.00807 -0.0439999" rotation="0 -0 167.4" shapeId="5" nodeId="44" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        </TransformGroup>
+        <Shape name="ironVisual" translation="0 0 -1.5" shapeId="6" nodeId="45" castsShadows="true" receiveShadows="true" materialIds="3"/>
+        <Shape name="padVisual" translation="0 0 -1.5" shapeId="7" nodeId="46" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="sewageVisual" translation="0 0 -1.5" shapeId="8" nodeId="47" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="stationVisual" translation="0 0 -1.5" shapeId="9" nodeId="48" castsShadows="true" receiveShadows="true" materialIds="6"/>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

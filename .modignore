@@ -1,0 +1,6 @@
+# Files that stay in the project but never go into the mod zip (build_zip.py already drops docs/, tools/,
+# tests/ and Reference/)
+
+# Blender working files and render previews
+*.blend
+*.blend1

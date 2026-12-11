@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="116">
+    <author>DTM Mods, PropaineX</author>
+    <version>1.0.1.0</version>
+    <title>
+        <en>Liquid Dumping</en>
+    </title>
+    <description>
+        <en><![CDATA[Brand: None
+Category: Containers (Shop: Fillable tanks)
+Price: $7,500
+Monthly upkeep: $0
+
+Got a tank full of something you'd rather not explain? Back the truck up, open the valve and let it go down the hole. Milk, slurry, diesel, herbicide: if it pours, it goes. The guy who runs this place doesn't ask questions, but his silence isn't free. Every liter costs a little hush money, and the nastier the stuff, the more it takes to keep him quiet.
+
+A run-down pump station on a cracked concrete pad with three open manholes. Drive through the lane beside the manholes and unload any liquid from a tanker, sprayer or trailer: there is no limit. Liquids from other mods go in too.
+
+Hush money per 1,000 liters (a full 30,000 L tanker in brackets):
+- Water: $10 ($300)
+- Slurry, digestate: $20 ($600)
+- Milk, goat milk, buffalo milk, grape juice: $30 ($900)
+- Sunflower, canola, olive and rice oil: $50 ($1,500)
+- Liquids from other mods: $50 ($1,500)
+- DEF, silage additive, liquid seed treatment: $80 ($2,400)
+- Liquid fertilizer: $100 ($3,000)
+- Herbicide, diesel: $150 ($4,500)
+
+The farm that unloads pays, liter by liter (Finances: Other). Drive up to the drain and press F1 to see what your load will cost. The pump hums and its gauge needle rises while liquid is going in.
+
+Multiplayer: supported, the server charges the fee.
+
+Changelog 1.0.1.0:
+- Fixed: tankers that unload through a trigger on the tank (e.g. Man Milk Pack) got no tip prompt.
+- Fixed: the pad and the ground flickered through each other. The slab now sits on the ground, with drive-on ramps where the lane crosses its ends.
+- The manholes are filled with sewage.
+- New, more detailed concrete for the pad (cracks, stones, grime, tire tracks, stains).
+
+Changelog 1.0.0.0:
+- First release.]]></en>
+        <de><![CDATA[Marke: Keine
+Kategorie: Container (Shop: Befüllbare Tanks)
+Preis: 7.500 $
+Monatliche Unterhaltskosten: 0 $
+
+Einen Tank voll mit etwas, das du lieber nicht erklären willst? Fahr den Laster ran, dreh den Hahn auf und lass es im Loch verschwinden. Milch, Gülle, Diesel, Herbizid: Was fließt, geht rein. Der Kerl, der den Laden hier betreibt, stellt keine Fragen, aber sein Schweigen ist nicht umsonst. Jeder Liter kostet ein bisschen Schweigegeld, und je übler das Zeug, desto mehr kostet es, ihn ruhig zu halten.
+
+Eine heruntergekommene Pumpstation auf einer rissigen Betonplatte mit drei offenen Schächten. Fahr durch die Spur neben den Schächten und lade jede Flüssigkeit aus einem Tankwagen, einer Feldspritze oder einem Anhänger ab: ohne Mengengrenze. Flüssigkeiten aus anderen Mods gehen auch hinein.
+
+Schweigegeld pro 1.000 Liter (ein voller 30.000-L-Tankwagen in Klammern):
+- Wasser: 10 $ (300 $)
+- Gülle, Gärreste: 20 $ (600 $)
+- Milch, Ziegenmilch, Büffelmilch, Traubensaft: 30 $ (900 $)
+- Sonnenblumen-, Raps-, Oliven- und Reisöl: 50 $ (1.500 $)
+- Flüssigkeiten aus anderen Mods: 50 $ (1.500 $)
+- AdBlue, Silierzusatz, flüssige Saatgutbeize: 80 $ (2.400 $)
+- Flüssigdünger: 100 $ (3.000 $)
+- Herbizid, Diesel: 150 $ (4.500 $)
+
+Der Hof, der ablädt, bezahlt Liter für Liter (Finanzen: Sonstiges). Fahr an den Abfluss heran und drücke F1, um zu sehen, was deine Ladung kostet. Die Pumpe brummt und die Nadel ihres Manometers steigt, solange Flüssigkeit hineinläuft.
+
+Mehrspieler: unterstützt, der Server berechnet die Gebühr.
+
+Changelog 1.0.1.0:
+- Behoben: Tankwagen, die über einen Trigger am Tank abladen (z. B. Man Milk Pack), bekamen keine Abladeanzeige.
+- Behoben: Betonplatte und Boden flackerten durcheinander. Die Platte liegt jetzt auf dem Boden, mit Auffahrrampen dort, wo die Spur ihre Enden kreuzt.
+- Die Schächte sind mit Abwasser gefüllt.
+- Neuer, detaillierterer Beton für die Platte (Risse, Steine, Schmutz, Reifenspuren, Flecken).
+
+Changelog 1.0.0.0:
+- Erste Veröffentlichung.]]></de>
+    </description>
+    <iconFilename>icon_LiquidDumping.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/LiquidDumping.lua"/>
+    </extraSourceFiles>
+
+    <placeableSpecializations>
+        <specialization name="liquidDrain" className="PlaceableLiquidDrain" filename="scripts/PlaceableLiquidDrain.lua"/>
+    </placeableSpecializations>
+
+    <placeableTypes>
+        <type name="liquidDrain" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua">
+            <specialization name="liquidDrain"/>
+        </type>
+    </placeableTypes>
+
+    <storeItems>
+        <storeItem xmlFilename="placeables/liquidDrain/liquidDrain.xml"/>
+    </storeItems>
+
+    <l10n>
+        <text name="ld_storeName"><en>Liquid Drain</en></text>
+        <text name="ld_function"><en>No questions asked. Liquids go in, you pay the hush money.</en></text>
+        <text name="ld_hushMoney"><en>Hush money</en></text>
+        <text name="ld_helpFee"><en>Hush money (%s): %s / 1,000 L</en></text>
+    </l10n>
+</modDesc>

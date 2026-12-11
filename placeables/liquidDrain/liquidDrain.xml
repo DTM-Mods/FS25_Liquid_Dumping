@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<placeable type="liquidDrain">
+    <storeData>
+        <name>$l10n_ld_storeName</name>
+        <functions>
+            <function>$l10n_ld_function</function>
+        </functions>
+        <image>placeables/liquidDrain/store_liquidDrain.dds</image>
+        <price>7500</price>
+        <dailyUpkeep>0</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>fillableTanks</category>
+        <brush>
+            <type>placeable</type>
+            <category>buildings</category>
+            <tab>containers</tab>
+        </brush>
+    </storeData>
+
+    <base>
+        <filename>placeables/liquidDrain/liquidDrain.i3d</filename>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas>
+            <testArea startNode="testAreaStart01" endNode="testAreaEnd01"/>
+        </testAreas>
+    </placement>
+
+    <clearAreas>
+        <clearArea startNode="clearAreaStart01" widthNode="clearAreaWidth01" heightNode="clearAreaHeight01"/>
+    </clearAreas>
+
+    <leveling requireLeveling="true" maxSmoothDistance="3" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas>
+            <levelArea startNode="levelAreaStart01" widthNode="levelAreaWidth01" heightNode="levelAreaHeight01" groundType="gravel"/>
+        </levelAreas>
+    </leveling>
+
+    <indoorAreas/>
+
+    <tipOcclusionUpdateAreas>
+        <tipOcclusionUpdateArea startNode="tipOcclusionUpdateAreaStart01" endNode="tipOcclusionUpdateAreaEnd01"/>
+    </tipOcclusionUpdateAreas>
+
+    <ai>
+        <updateAreas>
+            <updateArea startNode="tipOcclusionUpdateAreaStart01" endNode="tipOcclusionUpdateAreaEnd01"/>
+        </updateAreas>
+    </ai>
+
+    <hotspots>
+        <hotspot type="UNLOADING" linkNode="mapPosition" teleportNode="markerUnload"/>
+    </hotspots>
+
+    <triggerMarkers>
+        <triggerMarker node="markerUnload" filename="$data/shared/assets/marker/markerIconUnload.i3d"/>
+    </triggerMarkers>
+
+    <!-- DRAIN-014: the tip point is the lane strip beside the three manholes; no fill types listed, the drain
+         itself decides (any liquid, DRAIN-020/021) -->
+    <liquidDrain>
+        <unloadTrigger exactFillRootNode="exactFillRootNode" aiNode="aiUnloadNode"/>
+        <!-- negative: the needle turns clockwise seen from the front (i3d Z points into the dial) -->
+        <gauge needleNode="gaugeNeedle" workingAngle="-160" trembleAngle="3" riseTime="1.2" fallTime="1.0"/>
+        <!-- DRAIN-016/017: the base-game EFG S50S electric motor loop, played from the game's own files -->
+        <sounds rpm="1800" loadFactor="0.5">
+            <pump file="$data/vehicles/jungheinrich/efgS50S/sounds/efgS50S_loop.gls" linkNode="pumpSoundNode"
+                  innerRadius="4" outerRadius="35" fadeIn="0.3" fadeOut="0.6">
+                <volume indoor="0.6" outdoor="2.0"/>
+            </pump>
+        </sounds>
+    </liquidDrain>
+
+    <i3dMappings>
+        <i3dMapping id="testAreaStart01" node="0>4|0"/>
+        <i3dMapping id="testAreaEnd01" node="0>4|0|0"/>
+        <i3dMapping id="clearAreaStart01" node="0>0|0"/>
+        <i3dMapping id="clearAreaWidth01" node="0>0|0|1"/>
+        <i3dMapping id="clearAreaHeight01" node="0>0|0|0"/>
+        <i3dMapping id="levelAreaStart01" node="0>2|0"/>
+        <i3dMapping id="levelAreaWidth01" node="0>2|0|1"/>
+        <i3dMapping id="levelAreaHeight01" node="0>2|0|0"/>
+        <i3dMapping id="tipOcclusionUpdateAreaStart01" node="0>5|0"/>
+        <i3dMapping id="tipOcclusionUpdateAreaEnd01" node="0>5|0|0"/>
+        <i3dMapping id="mapPosition" node="0>6|2"/>
+        <i3dMapping id="markerUnload" node="0>6|3"/>
+        <i3dMapping id="exactFillRootNode" node="0>6|1"/>
+        <i3dMapping id="aiUnloadNode" node="0>6|0"/>
+        <i3dMapping id="gaugeNeedle" node="0>7|0"/>
+        <i3dMapping id="pumpSoundNode" node="0>3"/>
+    </i3dMappings>
+</placeable>
